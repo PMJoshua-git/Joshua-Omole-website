@@ -1,9 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Layout from '../components/Layout';
 import Button from '../components/Button';
 import FadeIn from '../components/FadeIn';
 import { Helmet } from 'react-helmet-async';
+import { MOTION_EASINGS } from '../utils/motion';
 import { useResources } from '../hooks/useResources';
 import { ResourcePublic } from '../types/resources';
 import ResourceCard from '../components/resources/ResourceCard';
@@ -34,12 +36,33 @@ import {
   Megaphone
 } from 'lucide-react';
 
+const HERO_PHRASES = [
+  'How Businesses Work',
+  'Faster Operations',
+  'Smarter Teams',
+] as const;
+
+const HERO_PHRASE_INTERVAL_MS = 3400;
+
 const Home: React.FC = () => {
   const navigate = useNavigate();
+  const shouldReduceMotion = useReducedMotion();
+  const [phraseIndex, setPhraseIndex] = useState(0);
   const [expandedTestimonial, setExpandedTestimonial] = React.useState<number | null>(null);
   const [activeBridgeStep, setActiveBridgeStep] = React.useState<number | null>(null);
   const [imageIndex, setImageIndex] = React.useState(0);
   const [selectedResourceModal, setSelectedResourceModal] = React.useState<ResourcePublic | null>(null);
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    const timer = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      setPhraseIndex((prev) => (prev + 1) % HERO_PHRASES.length);
+    }, HERO_PHRASE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [shouldReduceMotion]);
   const imageSources = [
     "/images/joshua-portrait.png",
     "/joshua-portrait.png",
@@ -100,36 +123,110 @@ const Home: React.FC = () => {
 
       <Layout>
         {/* SECTION 1 — HERO */}
-        <section className="relative px-4 sm:px-6 lg:px-8 pt-8 pb-16 lg:pt-12 lg:pb-24 max-w-7xl mx-auto overflow-hidden">
+        <section className="relative w-full overflow-hidden">
+          {/* Ambient Background Grid & Soft Sage Mesh */}
+          <div aria-hidden="true" className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden">
+            <div className="hero-ambient-mesh" />
+            <div className="hero-ambient-dotgrid-mask">
+              <div className="hero-ambient-dotgrid" />
+            </div>
+          </div>
+
+          <div className="relative z-10 px-4 sm:px-6 lg:px-8 pt-8 pb-16 lg:pt-8 lg:pb-24 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
             {/* Left Text Content */}
-            <div className="lg:col-span-7 relative z-10 text-left">
-              <FadeIn direction="up" delay={100}>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-sage-text leading-[1.1] mb-6 tracking-tight max-w-2xl text-wrap-balance">
-                  I help growing businesses build operations that are easier to run and easier to scale.
+            <div className="lg:col-span-7 relative z-10 text-left lg:-translate-y-6">
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.06, ease: MOTION_EASINGS.easeOut }}
+              >
+                <h1 className="font-serif font-bold text-sage-text leading-[1.12] mb-6 tracking-tight max-w-2xl">
+                  <span className="block text-[27px] min-[412px]:text-[29px] sm:text-4xl md:text-5xl lg:text-[42px] xl:text-5xl">
+                    Designing Better Systems
+                  </span>
+                  <span className="block mt-1.5 sm:mt-2 text-[15.5px] min-[412px]:text-[16.5px] sm:text-[20px] md:text-[26px] lg:text-[23px] xl:text-[26px]">
+                    <span>for </span>
+                    <span className="sr-only">How Businesses Work.</span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-block align-baseline"
+                    >
+                      {shouldReduceMotion ? (
+                        <span className="inline-block">
+                          {HERO_PHRASES[0]}
+                          <span className="inline-block align-baseline w-[0.27em] h-[0.27em] ml-[0.09em] bg-sage-primary rounded-none" />
+                        </span>
+                      ) : (
+                        <AnimatePresence mode="wait" initial={false}>
+                          <motion.span
+                            key={HERO_PHRASES[phraseIndex]}
+                            initial={{ opacity: 0, y: 7 }}
+                            animate={{
+                              opacity: 1,
+                              y: 0,
+                              transition: {
+                                duration: 0.36,
+                                ease: MOTION_EASINGS.easeOut,
+                              },
+                            }}
+                            exit={{
+                              opacity: 0,
+                              y: -7,
+                              transition: {
+                                duration: 0.26,
+                                ease: MOTION_EASINGS.easeOut,
+                              },
+                            }}
+                            className="inline-block"
+                          >
+                            {HERO_PHRASES[phraseIndex].split(' ').slice(0, -1).join(' ')}{' '}
+                            <span className="whitespace-nowrap">
+                              {HERO_PHRASES[phraseIndex].split(' ').slice(-1)[0]}
+                              <span className="inline-block align-baseline w-[0.27em] h-[0.27em] ml-[0.09em] bg-sage-primary rounded-none" />
+                            </span>
+                          </motion.span>
+                        </AnimatePresence>
+                      )}
+                    </span>
+                  </span>
                 </h1>
-              </FadeIn>
-              <FadeIn direction="up" delay={200}>
-                <p className="text-lg md:text-xl text-sage-sec leading-relaxed mb-10 max-w-xl">
+              </motion.div>
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.16, ease: MOTION_EASINGS.easeOut }}
+              >
+                <p className="text-base sm:text-lg md:text-xl text-sage-sec leading-relaxed mb-10 max-w-xl">
                   I bring together business operations, systems thinking, technology and AI to improve how work actually gets done.
                 </p>
-              </FadeIn>
-              <FadeIn direction="up" delay={300}>
+              </motion.div>
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.26, ease: MOTION_EASINGS.easeOut }}
+              >
                 <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
-                  <Button to="/audit" variant="primary" size="large" className="group justify-center">
-                    Book a Free Clarity Audit <ArrowUpRight className="ml-2 w-5 h-5 group-hover:rotate-45 transition-transform" />
+                  <Button to="/audit" variant="primary" size="large" magnetic className="group justify-center">
+                    <span>Book a Free Clarity Audit</span>
+                    <ArrowUpRight className="ml-2 w-5 h-5 transition-transform duration-200 ease-out group-hover:rotate-45 group-focus-visible:rotate-45" />
                   </Button>
                   <Button to="/business-workflow-fixes" variant="secondary" size="large" className="justify-center">
                     Fix a workflow
                   </Button>
                 </div>
-              </FadeIn>
+              </motion.div>
             </div>
             
             {/* Right Visual Content */}
             <div className="lg:col-span-5 relative flex items-center justify-center w-full max-w-[380px] sm:max-w-[420px] lg:max-w-none mx-auto">
-              <FadeIn direction="up" delay={400} className="w-full relative">
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.36, ease: MOTION_EASINGS.easeOut }}
+                className="w-full relative"
+              >
                 <div className="relative aspect-[4/5] sm:aspect-[3/4] lg:h-[490px] w-full rounded-[2.5rem] overflow-hidden border border-sage-border shadow-soft bg-sage-surface flex items-center justify-center">
                   {imageIndex !== -1 ? (
                     <img 
@@ -146,8 +243,9 @@ const Home: React.FC = () => {
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-sage-bg/10 via-transparent to-transparent pointer-events-none"></div>
                 </div>
-              </FadeIn>
+              </motion.div>
             </div>
+          </div>
           </div>
         </section>
 

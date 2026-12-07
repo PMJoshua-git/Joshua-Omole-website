@@ -280,7 +280,9 @@ h1, h2, h3, h4, h5, h6 {
   .icon-shifter-diagonal,
   .flip-btn-track,
   .assemble-card,
-  .avatar-hand {
+  .avatar-hand,
+  .hero-ambient-dotgrid,
+  .hero-ambient-mesh {
     transform: none !important;
     animation: none !important;
     box-shadow: none !important;
@@ -445,4 +447,52 @@ h1, h2, h3, h4, h5, h6 {
     padding-left: 2rem;
     padding-right: 2rem;
   }
+}
+
+/* ── Ambient Hero Background Grid & Soft Sage Mesh ── */
+@keyframes hero-dot-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(28px, 28px, 0);
+  }
+}
+
+@keyframes hero-mesh-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-18px, 12px, 0) scale(1.035);
+  }
+}
+
+.hero-ambient-mesh {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 46% 52% at 78% 28%, rgba(85, 116, 92, 0.085) 0%, rgba(238, 244, 239, 0.45) 45%, transparent 75%),
+    radial-gradient(ellipse 44% 48% at 18% 74%, rgba(85, 116, 92, 0.06) 0%, rgba(238, 244, 239, 0.35) 42%, transparent 74%);
+  animation: hero-mesh-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-ambient-dotgrid-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 52% 46%, rgba(0, 0, 0, 0.95) 28%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 82% at 52% 46%, rgba(0, 0, 0, 0.95) 28%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+}
+
+.hero-ambient-dotgrid {
+  position: absolute;
+  inset: -56px;
+  background-image: radial-gradient(rgba(85, 116, 92, 0.22) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+  animation: hero-dot-drift 30s linear infinite;
+  will-change: transform;
 }
