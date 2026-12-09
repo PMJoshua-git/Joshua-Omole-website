@@ -210,7 +210,7 @@ const Services: React.FC = () => {
                   </p>
                 </div>
                 
-                <Button to="/audit" variant="outline">Discuss Automation &rarr;</Button>
+                <Button to="/business-workflow-fixes" variant="outline">Fix a workflow &rarr;</Button>
               </div>
               
               <div className="bg-sage-surface border border-sage-border p-8 md:p-10 rounded-xl shadow-soft hover:border-sage-primary/30 transition-all">

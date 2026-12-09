@@ -108,23 +108,23 @@ const Navigation: React.FC = () => {
           transition-[box-shadow,border-color,background-color] duration-200 ease-out
           ${isScrolled 
             ? 'shadow-[0_2px_12px_rgba(32,42,36,0.06)] border-sage-border bg-sage-bg/98' 
-            : 'border-sage-border/80'
+            : 'border-sage-border/50'
           }
         `}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[60px] lg:h-[64px]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10">
+          <div className="flex items-center justify-between h-[64px] lg:h-[76px]">
             {/* ── Logo / Brand ── */}
             <Link
               to="/"
-              className="font-heading font-semibold text-[15px]
+              className="font-heading font-semibold text-[16px]
                          text-sage-primary hover:text-sage-primary-hover
-                         transition-colors tracking-[-0.01em]
+                         transition-colors tracking-[-0.015em]
                          focus-visible:outline-none
                          focus-visible:ring-2
                          focus-visible:ring-sage-primary
                          focus-visible:ring-offset-2
-                         rounded-sm"
+                         rounded-sm whitespace-nowrap shrink-0"
               aria-label="Joshua Omole — Home"
             >
               Joshua Omole
@@ -132,7 +132,7 @@ const Navigation: React.FC = () => {
 
             {/* ── Desktop links + CTA (hidden below lg) ── */}
             <nav
-              className="hidden lg:flex items-center gap-1"
+              className="hidden lg:flex items-center gap-1.5"
               aria-label="Primary navigation"
             >
               {primaryNavLinks.map(({ label, href }) => {
@@ -317,7 +317,7 @@ const Navigation: React.FC = () => {
                   to="/audit"
                   variant="primary"
                   size="small"
-                  className="font-medium whitespace-nowrap"
+                  className="font-medium whitespace-nowrap !rounded-[2px] !px-5 !py-2"
                 >
                   Book Audit
                 </Button>
@@ -387,7 +387,7 @@ const Navigation: React.FC = () => {
               role="navigation"
               aria-label="Mobile navigation menu"
             >
-              <div className="max-w-6xl mx-auto py-1">
+              <div className="max-w-[1440px] mx-auto py-1">
                 {primaryNavLinks.map(({ label, href }) => {
                   const active = isActive(href);
                   return (

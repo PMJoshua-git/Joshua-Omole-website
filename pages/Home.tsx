@@ -51,6 +51,7 @@ const Home: React.FC = () => {
   const [expandedTestimonial, setExpandedTestimonial] = React.useState<number | null>(null);
   const [activeBridgeStep, setActiveBridgeStep] = React.useState<number | null>(null);
   const [imageIndex, setImageIndex] = React.useState(0);
+  const [heroImageIndex, setHeroImageIndex] = React.useState(0);
   const [selectedResourceModal, setSelectedResourceModal] = React.useState<ResourcePublic | null>(null);
 
   useEffect(() => {
@@ -63,6 +64,21 @@ const Home: React.FC = () => {
 
     return () => window.clearInterval(timer);
   }, [shouldReduceMotion]);
+
+  const heroImageSources = [
+    "/images/joshua-portrait-cutout.png",
+    "/images/joshua-portrait.png",
+    "/joshua-portrait.png",
+  ];
+
+  const handleHeroImageError = () => {
+    if (heroImageIndex < heroImageSources.length - 1) {
+      setHeroImageIndex(heroImageIndex + 1);
+    } else {
+      setHeroImageIndex(-1);
+    }
+  };
+
   const imageSources = [
     "/images/joshua-portrait.png",
     "/joshua-portrait.png",
@@ -122,130 +138,157 @@ const Home: React.FC = () => {
       </Helmet>
 
       <Layout>
-        {/* SECTION 1 — HERO */}
-        <section className="relative w-full overflow-hidden">
-          {/* Ambient Background Grid & Soft Sage Mesh */}
-          <div aria-hidden="true" className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden">
-            <div className="hero-ambient-mesh" />
-            <div className="hero-ambient-dotgrid-mask">
-              <div className="hero-ambient-dotgrid" />
-            </div>
-          </div>
+        {/* SECTION 1 — HERO (CENTERED EDITORIAL PORTRAIT HERO) */}
+        <section className="relative w-full overflow-hidden bg-sage-bg">
+          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 pt-4 sm:pt-6 lg:pt-5 pb-12 sm:pb-14 lg:pb-0">
+            <div className="relative lg:min-h-[640px] xl:min-h-[700px] 2xl:min-h-[740px] flex flex-col justify-between">
+              {/* Background Oversized Stacked Name Typography (Directional counter-glide behind portrait) */}
+              <div
+                aria-hidden="true"
+                className="relative z-10 select-none pointer-events-none w-full text-center"
+              >
+                <motion.span
+                  initial={shouldReduceMotion ? false : { opacity: 0, x: -24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.72, delay: 0.04, ease: MOTION_EASINGS.easeOut }}
+                  className="block w-full font-serif font-extrabold uppercase text-sage-primary leading-[0.83] tracking-[-0.04em] text-[21.5vw] sm:text-[18.5vw] md:text-[15.2vw] lg:text-[clamp(11rem,19vw,17.25rem)] whitespace-nowrap"
+                >
+                  JOSHUA
+                </motion.span>
+                <motion.span
+                  initial={shouldReduceMotion ? false : { opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.72, delay: 0.12, ease: MOTION_EASINGS.easeOut }}
+                  className="block w-full font-serif font-extrabold uppercase text-sage-primary leading-[0.83] tracking-[-0.04em] text-[21.5vw] sm:text-[18.5vw] md:text-[15.2vw] lg:text-[clamp(11rem,19vw,17.25rem)] whitespace-nowrap"
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.98) 45%, rgba(0,0,0,0.42) 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.98) 45%, rgba(0,0,0,0.42) 100%)',
+                  }}
+                >
+                  OMOLE
+                </motion.span>
+              </div>
 
-          <div className="relative z-10 px-4 sm:px-6 lg:px-8 pt-8 pb-16 lg:pt-8 lg:pb-24 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            {/* Left Text Content */}
-            <div className="lg:col-span-7 relative z-10 text-left lg:-translate-y-6">
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.06, ease: MOTION_EASINGS.easeOut }}
-              >
-                <h1 className="font-serif font-bold text-sage-text leading-[1.12] mb-6 tracking-tight max-w-2xl">
-                  <span className="block text-[27px] min-[412px]:text-[29px] sm:text-4xl md:text-5xl lg:text-[42px] xl:text-5xl">
-                    Designing Better Systems
-                  </span>
-                  <span className="block mt-1.5 sm:mt-2 text-[15.5px] min-[412px]:text-[16.5px] sm:text-[20px] md:text-[26px] lg:text-[23px] xl:text-[26px]">
-                    <span>for </span>
-                    <span className="sr-only">How Businesses Work.</span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-block align-baseline"
-                    >
-                      {shouldReduceMotion ? (
-                        <span className="inline-block">
-                          {HERO_PHRASES[0]}
-                          <span className="inline-block align-baseline w-[0.27em] h-[0.27em] ml-[0.09em] bg-sage-primary rounded-none" />
-                        </span>
-                      ) : (
-                        <AnimatePresence mode="wait" initial={false}>
-                          <motion.span
-                            key={HERO_PHRASES[phraseIndex]}
-                            initial={{ opacity: 0, y: 7 }}
-                            animate={{
-                              opacity: 1,
-                              y: 0,
-                              transition: {
-                                duration: 0.36,
-                                ease: MOTION_EASINGS.easeOut,
-                              },
-                            }}
-                            exit={{
-                              opacity: 0,
-                              y: -7,
-                              transition: {
-                                duration: 0.26,
-                                ease: MOTION_EASINGS.easeOut,
-                              },
-                            }}
-                            className="inline-block"
-                          >
-                            {HERO_PHRASES[phraseIndex].split(' ').slice(0, -1).join(' ')}{' '}
-                            <span className="whitespace-nowrap">
-                              {HERO_PHRASES[phraseIndex].split(' ').slice(-1)[0]}
-                              <span className="inline-block align-baseline w-[0.27em] h-[0.27em] ml-[0.09em] bg-sage-primary rounded-none" />
-                            </span>
-                          </motion.span>
-                        </AnimatePresence>
-                      )}
-                    </span>
-                  </span>
-                </h1>
-              </motion.div>
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.16, ease: MOTION_EASINGS.easeOut }}
-              >
-                <p className="text-base sm:text-lg md:text-xl text-sage-sec leading-relaxed mb-10 max-w-xl">
-                  I bring together business operations, systems thinking, technology and AI to improve how work actually gets done.
-                </p>
-              </motion.div>
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.26, ease: MOTION_EASINGS.easeOut }}
-              >
-                <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
-                  <Button to="/audit" variant="primary" size="large" magnetic className="group justify-center">
-                    <span>Book a Free Clarity Audit</span>
-                    <ArrowUpRight className="ml-2 w-5 h-5 transition-transform duration-200 ease-out group-hover:rotate-45 group-focus-visible:rotate-45" />
-                  </Button>
-                  <Button to="/business-workflow-fixes" variant="secondary" size="large" className="justify-center">
-                    Fix a workflow
-                  </Button>
-                </div>
-              </motion.div>
-            </div>
-            
-            {/* Right Visual Content */}
-            <div className="lg:col-span-5 relative flex items-center justify-center w-full max-w-[380px] sm:max-w-[420px] lg:max-w-none mx-auto">
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.36, ease: MOTION_EASINGS.easeOut }}
-                className="w-full relative"
-              >
-                <div className="relative aspect-[4/5] sm:aspect-[3/4] lg:h-[490px] w-full rounded-[2.5rem] overflow-hidden border border-sage-border shadow-soft bg-sage-surface flex items-center justify-center">
-                  {imageIndex !== -1 ? (
-                    <img 
-                      src={imageSources[imageIndex]} 
-                      alt="Joshua Omole — Business Operations and AI Systems Strategist" 
+              {/* Centered Foreground Transparent Portrait (Smooth upward reveal) */}
+              <div className="relative z-20 -mt-[30vw] sm:-mt-[175px] md:-mt-[185px] lg:mt-0 lg:absolute lg:left-1/2 lg:-translate-x-[47%] lg:bottom-0 flex justify-center pointer-events-none">
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.78, delay: 0.2, ease: MOTION_EASINGS.easeOut }}
+                  className="relative w-[82vw] max-w-[350px] sm:w-[385px] sm:max-w-[400px] md:w-[420px] md:max-w-[430px] lg:w-[480px] lg:max-w-none xl:w-[580px] 2xl:w-[620px] aspect-[6/7] translate-x-[3%] lg:translate-x-0"
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, black 74%, transparent 96%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 74%, transparent 96%)',
+                  }}
+                >
+                  {heroImageIndex !== -1 ? (
+                    <img
+                      src={heroImageSources[heroImageIndex]}
+                      alt="Joshua Omole — Business Operations and AI Systems Strategist"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-top opacity-95 hover:scale-102 transition-transform duration-700"
-                      onError={handleImageError}
+                      className="w-full h-full object-cover object-bottom"
+                      onError={handleHeroImageError}
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-tr from-sage-primary to-sage-primary-hover flex items-center justify-center">
-                      <span className="text-white font-serif italic font-bold text-7xl">J.O</span>
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span className="text-sage-primary font-serif italic font-bold text-7xl">J.O</span>
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-sage-bg/10 via-transparent to-transparent pointer-events-none"></div>
+                </motion.div>
+              </div>
+
+              {/* Main Header Text + Two CTAs (Directional left & upward staggered entrance) */}
+              <div className="relative z-30 -mt-6 sm:-mt-8 lg:mt-auto lg:pb-10 xl:pb-12 2xl:pb-14 lg:max-w-[325px] xl:max-w-[430px] 2xl:max-w-[470px] text-center lg:text-left">
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, x: -18, y: 6 }}
+                  animate={{ opacity: 1, x: 0, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.28, ease: MOTION_EASINGS.easeOut }}
+                >
+                  <h1 className="font-serif font-bold text-sage-text leading-[1.12] mb-5 sm:mb-6 tracking-tight">
+                    <span className="block text-[25px] min-[412px]:text-[27px] sm:text-4xl lg:text-[26px] xl:text-[31px] 2xl:text-[35px]">
+                      Designing Better Systems
+                    </span>
+                    <span className="block mt-1.5 text-[15.5px] min-[412px]:text-[16.5px] sm:text-[20px] lg:text-[16.5px] xl:text-[18.5px] 2xl:text-[20px]">
+                      <span>for </span>
+                      <span className="sr-only">How Businesses Work.</span>
+                      <span aria-hidden="true" className="inline-block align-baseline">
+                        {shouldReduceMotion ? (
+                          <span className="inline-block">
+                            {HERO_PHRASES[0]}
+                            <span className="inline-block align-baseline w-[0.27em] h-[0.27em] ml-[0.09em] bg-sage-primary rounded-none" />
+                          </span>
+                        ) : (
+                          <AnimatePresence mode="wait" initial={false}>
+                            <motion.span
+                              key={HERO_PHRASES[phraseIndex]}
+                              initial={{ opacity: 0, y: 7 }}
+                              animate={{
+                                opacity: 1,
+                                y: 0,
+                                transition: {
+                                  duration: 0.36,
+                                  ease: MOTION_EASINGS.easeOut,
+                                },
+                              }}
+                              exit={{
+                                opacity: 0,
+                                y: -7,
+                                transition: {
+                                  duration: 0.26,
+                                  ease: MOTION_EASINGS.easeOut,
+                                },
+                              }}
+                              className="inline-block"
+                            >
+                              {HERO_PHRASES[phraseIndex].split(' ').slice(0, -1).join(' ')}{' '}
+                              <span className="whitespace-nowrap">
+                                {HERO_PHRASES[phraseIndex].split(' ').slice(-1)[0]}
+                                <span className="inline-block align-baseline w-[0.27em] h-[0.27em] ml-[0.09em] bg-sage-primary rounded-none" />
+                              </span>
+                            </motion.span>
+                          </AnimatePresence>
+                        )}
+                      </span>
+                    </span>
+                  </h1>
+                </motion.div>
+
+                <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 items-stretch sm:items-center lg:items-start xl:items-center justify-center lg:justify-start">
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.36, ease: MOTION_EASINGS.easeOut }}
+                    className="flex flex-col sm:block"
+                  >
+                    <Button
+                      to="/audit"
+                      variant="primary"
+                      size="default"
+                      magnetic
+                      className="group justify-center !rounded-[2px] !px-5 !py-3 text-[14.5px] 2xl:text-[15px] whitespace-nowrap"
+                    >
+                      <span>Book a Free Clarity Audit</span>
+                      <ArrowUpRight className="ml-2 w-4 h-4 transition-transform duration-200 ease-out group-hover:rotate-45 group-focus-visible:rotate-45" />
+                    </Button>
+                  </motion.div>
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, x: 14, y: 6 }}
+                    animate={{ opacity: 1, x: 0, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.44, ease: MOTION_EASINGS.easeOut }}
+                    className="flex flex-col sm:block"
+                  >
+                    <Button
+                      to="/business-workflow-fixes"
+                      variant="secondary"
+                      size="default"
+                      className="w-full sm:w-auto justify-center !rounded-[2px] !px-5 !py-3 text-[14.5px] 2xl:text-[15px] whitespace-nowrap"
+                    >
+                      Fix a workflow
+                    </Button>
+                  </motion.div>
                 </div>
-              </motion.div>
+              </div>
             </div>
-          </div>
           </div>
         </section>
 
@@ -311,7 +354,34 @@ const Home: React.FC = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-16">
               <FadeIn>
-                <h2 className="text-3xl md:text-5xl font-serif text-sage-text mb-4">Testimonials</h2>
+                <h2 className="text-3xl md:text-5xl font-serif text-sage-text mb-4">
+                  <span className="sr-only">T</span>
+                  <svg
+                    viewBox="0 0 44 44"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    className="inline-block align-baseline h-[1.06em] w-auto -mb-[0.18em] mr-[0.04em] text-sage-text"
+                  >
+                    {/* Speech-bubble ring and tail in primary sage */}
+                    <path
+                      d="M17.6 42L30.8 33.5A16.5 16.5 0 1 0 14.58 34.25"
+                      stroke="#55745C"
+                      strokeWidth="2.35"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    {/* Slanted T letterform flowing continuously from the bubble */}
+                    <path
+                      d="M14.58 34.25L19.3 15.2H12.6L13.8 10.5H31.2L30 15.2H24.3L17.6 42"
+                      stroke="currentColor"
+                      strokeWidth="2.35"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span>estimonials</span>
+                </h2>
                 <p className="text-lg text-sage-sec max-w-xl">
                   Real operational results from recent client engagements
                 </p>
